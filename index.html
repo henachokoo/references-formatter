@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>参考文献フォーマッター（SIST 02 / APA）</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>参考文献フォーマッター</h1>
+  <p class="disclaimer" role="note">※本ツールは <strong>SIST 02（2007年版）</strong> および <strong>APAスタイル（第7版）</strong> の標準規定に準拠しています。大学・学部・ゼミ・投稿先学会ごとに独自の書式指定がある場合は、<strong>必ず提出先の指定要項を優先してください</strong>。入力内容はブラウザ内でのみ処理され、外部へ送信されません。</p>
+</header>
+<main>
+  <section class="panel" aria-label="入力フォーム">
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" data-type="book" aria-selected="true">書籍</button>
+      <button type="button" role="tab" data-type="paper" aria-selected="false">論文</button>
+      <button type="button" role="tab" data-type="website" aria-selected="false">Webサイト</button>
+    </div>
+    <form id="form" autocomplete="off">
+      <div class="row">
+        <label>言語
+          <select name="lang"><option value="ja">日本語</option><option value="en">English</option></select>
+        </label>
+        <label>著者種別
+          <select name="authorType"><option value="individual">個人</option><option value="organization">団体</option><option value="unknown">著者不明</option></select>
+        </label>
+      </div>
+      <div id="authors"></div>
+      <button type="button" id="addAuthor" class="sub">＋ 著者を追加</button>
+      <label data-for="all">標題 <input name="title" required></label>
+      <label data-for="paper website">誌名 / サイト名 <input name="containerTitle"></label>
+      <div class="row">
+        <label data-for="book paper">出版年 <input name="year" inputmode="numeric" placeholder="2024"></label>
+        <label data-for="website">公開・更新日 <input name="pubDate" placeholder="YYYY-MM-DD"></label>
+      </div>
+      <div class="row" data-for="book">
+        <label>出版者 <input name="publisher"></label>
+        <label>出版地（SIST 02のみ） <input name="pubPlace"></label>
+      </div>
+      <div class="row" data-for="book">
+        <label>版表示 <input name="edition" placeholder="第2版 / 2nd ed."></label>
+        <label>総ページ数 <input name="totalPages" inputmode="numeric"></label>
+      </div>
+      <div class="row" data-for="paper">
+        <label>巻 <input name="volume"></label>
+        <label>号 <input name="issue"></label>
+        <label>ページ / 記事番号 <input name="pages" placeholder="407-413"></label>
+      </div>
+      <label data-for="book paper">DOI <input name="doi" placeholder="10.xxxx/xxxx"></label>
+      <label data-for="all">URL <input name="url" inputmode="url"></label>
+      <div class="row" data-for="all">
+        <label>アクセス日（参照日） <input name="accessDate" placeholder="YYYY-MM-DD"></label>
+        <button type="button" id="today" class="sub">今日の日付</button>
+      </div>
+      <label class="check"><input type="checkbox" id="sistFull"> SIST 02：完全記述（vol. / no.）で出力</label>
+    </form>
+    <div id="alerts" aria-live="polite"></div>
+    <button type="button" id="fixAll" class="sub" hidden>全角を半角に自動修正</button>
+  </section>
+
+  <section class="panel" aria-label="プレビュー">
+    <h2>プレビュー</h2>
+    <h3>SIST 02</h3>
+    <p id="outSist" class="out"></p>
+    <h3>APA 第7版</h3>
+    <p id="outApa" class="out"></p>
+    <div class="row">
+      <button type="button" id="addList">リストに追加</button>
+      <button type="button" id="copySist" class="sub">SIST 02をコピー</button>
+      <button type="button" id="copyApa" class="sub">APAをコピー（書式付き）</button>
+    </div>
+    <h2>参考文献リスト</h2>
+    <div class="row">
+      <label>形式
+        <select id="listStyle"><option value="sist">SIST 02</option><option value="apa">APA 第7版</option></select>
+      </label>
+      <label>並び順
+        <select id="listSort"><option value="added">登録順</option><option value="author">著者名順</option></select>
+      </label>
+      <label>番号
+        <select id="listNum"><option value="none">なし</option><option value="dot">1.</option><option value="bracket">[1]</option><option value="paren">1)</option></select>
+      </label>
+    </div>
+    <ol id="list" class="list"></ol>
+    <div class="row">
+      <button type="button" id="copyAll" class="sub">リスト一括コピー</button>
+      <button type="button" id="clearAll" class="sub danger">全消去</button>
+    </div>
+    <p id="toast" role="status"></p>
+  </section>
+</main>
+<footer><p>出典: SIST 02-2007（J-STAGE解説・公開PDF）／ APA Publication Manual 第7版（apastyle.apa.org）。日本語文献へのAPA適用の細部は暫定仕様です。</p></footer>
+<script src="formatter.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

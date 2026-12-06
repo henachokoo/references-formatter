@@ -1,0 +1,25 @@
+:root{--bg:#faf6ea;--fg:#2a2a2a;--card:#fff;--acc:#4f7a5a;--warn:#b26a00;--err:#b3261e;--bd:#d8d2c0}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1f1c;--fg:#eee;--card:#262925;--acc:#8fbf9b;--warn:#e0a24a;--err:#f2867e;--bd:#444}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+header,main,footer{max-width:1100px;margin:0 auto;padding:12px 16px}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.1rem}h3{font-size:.95rem;margin:.6em 0 .2em}
+.disclaimer{background:var(--card);border-left:4px solid var(--warn);padding:8px 12px;font-size:.88rem}
+main{display:grid;gap:16px}
+@media(min-width:768px){main{grid-template-columns:1fr 1fr;align-items:start}.panel+.panel{position:sticky;top:8px}}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}
+label{display:block;font-size:.88rem;margin:8px 0}
+input,select{width:100%;padding:8px;font:inherit;border:1px solid var(--bd);border-radius:6px;background:transparent;color:inherit}
+.check{display:flex;gap:8px;align-items:center}.check input{width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.row>*{flex:1 1 120px}
+.tabs{display:flex;gap:4px}.tabs button{flex:1;border-radius:6px 6px 0 0}
+.tabs [aria-selected=true]{background:var(--acc);color:#fff}
+button{padding:10px 14px;border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:6px;font:inherit;cursor:pointer;min-height:44px}
+button.sub{background:transparent;color:var(--acc)}button.danger{border-color:var(--err);color:var(--err)}
+.out{background:var(--bg);border:1px dashed var(--bd);padding:8px;min-height:2.4em;word-break:break-all}
+.author{display:flex;gap:6px}.author input{flex:1}
+.alert{font-size:.85rem;margin:4px 0}.alert.WARN{color:var(--warn)}.alert.ERROR{color:var(--err);font-weight:600}.alert.INFO{opacity:.8}
+.list{padding-left:1.4em}.list li{margin:6px 0}.list.nonum{list-style:none;padding-left:0}
+.list button{min-height:32px;padding:2px 8px;font-size:.8rem;margin-left:4px}
+#toast{min-height:1.4em;color:var(--acc);font-size:.88rem}
+[hidden]{display:none!important}
