@@ -23,7 +23,14 @@
 
   function read() {
     var r = { sourceType: type, id: String(Date.now()) + Math.random().toString(16).slice(2, 6) };
-    Array.prototype.forEach.call(form.elements, function (el) { if (el.name) r[el.name] = el.value; });
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (!el.name) return;
+      // Fields hidden for the current source type must not feed the formatter / copy text.
+      // Their values stay in the DOM, so switching back to the original type restores them.
+      var scope = el.closest('[data-for]');
+      if (scope && scope.hidden) return;
+      r[el.name] = el.value;
+    });
     r.authors = Array.prototype.map.call(document.querySelectorAll('.author'), function (d) {
       return { family: d.querySelector('.af').value, given: d.querySelector('.ag').value };
     });
